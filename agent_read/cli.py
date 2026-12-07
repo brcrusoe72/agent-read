@@ -32,6 +32,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--allow-external-downloader", action="store_true",
                         help="allow yt-dlp for trusted YouTube URLs; outside protected HTTP fetching")
     args = parser.parse_args(argv)
+    if args.max_chars < 1:
+        parser.error("--max-chars must be a positive integer")
 
     results = _read_all(args.urls, args.max_chars, args.allow_external_downloader)
 

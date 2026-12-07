@@ -54,6 +54,8 @@ def read(url: str, max_chars: int = DEFAULT_MAX_CHARS,
          allow_external_downloader: bool = False) -> ReadResult:
     """Extract clean text from one URL. Never raises for a fetch failure —
     returns ReadResult(ok=False, error=...) so callers/agents branch on data."""
+    if max_chars < 1:
+        return ReadResult(url, ok=False, error="max_chars must be a positive integer")
     safe, reason = is_safe_url(url)
     if not safe:
         return ReadResult(url, ok=False, error=f"blocked by safety check: {reason}")
